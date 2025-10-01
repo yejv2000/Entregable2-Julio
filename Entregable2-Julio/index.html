@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGINA</title>
+    <link rel="icon" type="image/png" href="/img/carrito_de_compras.png">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/Js/main.js" defer></script>
+    <script src="/Js/carrito.js" defer></script>
+
+   
+</head>
+
+<body>
+
+    
+    
+    <div class="container">
+
+        <header>
+
+            <button class="btn_color" id="btn_color_back">pulsar</button>
+            <h1 class="titulo_principal">Mi PAGINA WEB</h1>
+
+            <p class="subtitulo">
+                
+                Este proyecto consta de dos archivos JS y un archivo CSS. Comenzando puedes cambiar el color del fondo que consideres, Puedes colocar tu nombre tu nombre y edad, luego de llenar los campos y haberle dado al boton "Saludar" se imprimira un texto con tu nombre saludandonte (en un console.log se imprimira tambien tu nombre y tu edad ). Luego puedes interactuar con los productos y gestionar tu carrito de compras. (los productos se guardaran en el localStorage).</br></br>
+
+                Diversos estilos se aplicaron desde los archivos .js como fue visto ultimamente en la clases.
+
+
+    
+            </p>
+        </header>
+
+            <section class="seccion" >
+                
+                <h2>DATOS DE LA PERSONA </h2>
+                
+                <div class="ejercicio">
+                    <label for="usuario">Nombre:</label>
+                    <input type="text" id="nombre_usu" placeholder="Escribe tu nombre" > <t>
+                    <button id="btn_saludar">Saludar</button></br></br>
+
+                    <p id="mensajeSaludo"></p>
+                    </t>
+                    
+                    <label for="usuario">Edad:</label>
+                    <input type="text" id="edad_usu" placeholder="Escribe tu edad" >
+                      
+                </div>
+            </section></br></br>
+
+    
+       <h2>
+            LISTA DE PRODUCTOS
+            <img src="/img/carrito_de_compras.png" alt="Icono de carrito">
+        </h2>
+
+        <div class="catalogo" id="catalogo-productos"></div>
+            
+        
+        <div class="carrito-container">
+            <h2>Tu Carrito</h2>
+            <div id="carrito-items">
+                
+            </div>
+            <p id="total-compra"></p>
+            <p id="total-con-iva"></p>
+            <button id="vaciar-carrito">Vaciar Carrito</button>
+        </div>
+
+
+</body>
+
+
+
+
+
