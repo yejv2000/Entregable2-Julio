@@ -16,7 +16,8 @@ const catalogoDeProductos = [
    
     const catalogoContainer = document.getElementById('catalogo-productos');
     const carritoContainer = document.getElementById('carrito-items');
-    const totalCompraElement = document.getElementById('total-compra');
+    const costoProductoElement = document.getElementById('total-compra');
+    const IvaIvaElement= document.getElementById('iva-iva');
     const totalConIvaElement = document.getElementById('total-con-iva');
     const vaciarCarritoBtn = document.getElementById('vaciar-carrito');
 
@@ -41,7 +42,8 @@ const catalogoDeProductos = [
 
         if (carrito.length === 0) {
             carritoContainer.innerHTML = '<p>Tu carrito está vacío.</p>';
-            totalCompraElement.textContent = '';
+            costoProductoElement.textContent = '';
+            IvaIvaElement.textContent = '';
             totalConIvaElement.textContent = '';
             return;
         }
@@ -57,11 +59,19 @@ const catalogoDeProductos = [
             carritoContainer.appendChild(carritoItemDiv);
         });
 
+
+        const costoProducto = carrito.reduce((total, producto) => total + producto.Precio, 0);
+        const iva = costoProducto * 0.16;
+        const totalFinal = costoProducto + iva;
         
-        const totalCompra = carrito.reduce((total, producto) => total + producto.Precio, 0);
-        const totalConIva = totalCompra * 0.16; 
-        totalCompraElement.textContent = `Total: $${totalCompra.toFixed(2)}`;
-        totalConIvaElement.textContent = `Total con IVA: $${totalConIva.toFixed(2)}`;
+        costoProductoElement.textContent = `Total: $${costoProducto.toFixed(2)}`;
+        
+        IvaIvaElement.textContent = `IVA (16%): $${iva.toFixed(2)}`;
+        
+        totalConIvaElement.textContent = `Sub-total a pagar: $${totalFinal.toFixed(2)}`;
+
+        
+      
     }
 
    
